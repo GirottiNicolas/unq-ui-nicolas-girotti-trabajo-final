@@ -1,6 +1,5 @@
 .home {
     width: 100%;
-    min-height: 100vh;
     height: 100dvh;
 
     display: flex;
@@ -16,11 +15,11 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    text-align: center; 
     width: 100%;
-    min-height: 100vh;
+    flex: 1;           
     box-sizing: border-box;
 }
-
 
 .cards-container {
     display: flex;
@@ -31,4 +30,26 @@
     width: 100%;
     padding: 24px;
     box-sizing: border-box;
+}
+
+
+.btn-primary {
+    display: inline-block;
+
+    padding: 12px 24px;
+    background-color: #ce6460;
+    color: white;
+
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+
+    border-radius: 8px;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: hsl(2, 95%, 59%);
 }

@@ -23,8 +23,8 @@ const Home = () => {
             </main>
             
 
-            <Link to="/game">
-                Jugar
+           <Link to="/game" className="btn-primary">
+                Comenzar el juego
             </Link>
         </div>
         </main>

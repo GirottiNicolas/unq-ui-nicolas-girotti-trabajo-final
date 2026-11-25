@@ -11,7 +11,7 @@ const Header = () => {
                 <img src={logo} alt="Logo" className="logo-img" />
             </Link>
             <Link to="/game">
-                <p>Juego</p>
+                <p>Ir al juego</p>
             </Link>
         </header>
     )
