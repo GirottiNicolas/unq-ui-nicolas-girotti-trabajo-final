@@ -1,9 +1,12 @@
 import { Link } from "react-router-dom";
 import CardWord from "../components/CardWord";
+import Header from "../components/Header";
 
 
 const Home = () => {
     return (
+        <>
+        <Header />
         <div>
             <h1>Palabras encadenadas</h1>
             <p>¿Cómo jugar?</p>
@@ -20,6 +23,8 @@ const Home = () => {
                 Jugar
             </Link>
         </div>
+        </>
+
     )
 }
 
