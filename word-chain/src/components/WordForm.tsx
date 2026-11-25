@@ -1,4 +1,5 @@
 import {useState} from 'react'
+import {validateWord} from '../utils/wordValidator'
 
 
 type WordFormProps = {
@@ -12,7 +13,9 @@ const WordForm = ({ onSubmit }: WordFormProps) => {
         e.preventDefault();
 
         const wordCleaned = word.trim();
-        if (wordCleaned === '') {
+        const validationError = validateWord(wordCleaned);
+        if (validationError) {
+            alert(validationError);
             return;
         }
         onSubmit(wordCleaned);
