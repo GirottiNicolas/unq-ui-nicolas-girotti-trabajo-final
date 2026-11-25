@@ -6,9 +6,9 @@ import '../pages/styles/Home.css'
 
 const Home = () => {
     return (
-        <>
+        <main className="home">
         <Header />
-        <div>
+        <div className="home-container">
             <h1>Palabras encadenadas</h1>
             <p>¿Cómo jugar?</p>
             <p>
@@ -27,8 +27,7 @@ const Home = () => {
                 Jugar
             </Link>
         </div>
-        </>
-
+        </main>
     )
 }
 
