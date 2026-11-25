@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import CardWord from "../components/CardWord";
 
 
@@ -14,6 +15,10 @@ const Home = () => {
             <CardWord word="Casa" />
             <CardWord word="Arbol" />
             <CardWord word="Luna" />
+
+            <Link to="/game">
+                Jugar
+            </Link>
         </div>
     )
 }
