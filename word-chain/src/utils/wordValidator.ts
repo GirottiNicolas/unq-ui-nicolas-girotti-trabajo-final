@@ -15,3 +15,26 @@ export const validateWord = (word: string): string | null => {
 
     return null;
 };
+
+
+export const validateNextWord = (
+    previousWord: string,
+    newWord: string
+): string | null => {
+
+    const lastLetter = previousWord
+        .trim()
+        .slice(-1)
+        .toLowerCase();
+
+    const firstLetter = newWord
+        .trim()
+        .charAt(0)
+        .toLowerCase();
+
+    if (firstLetter !== lastLetter) {
+        return `La palabra debe comenzar con la letra "${lastLetter}".`;
+    }
+
+    return null;
+};
