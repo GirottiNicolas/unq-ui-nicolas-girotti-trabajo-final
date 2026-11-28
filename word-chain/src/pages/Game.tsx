@@ -5,19 +5,24 @@ import '../pages/styles/Game.css'
 import { validateNextWord } from "../utils/wordValidator"
 import Timer, {type TimerHandle} from "../components/Timer";
 import { validateWord } from "../services/wordService"
-
+import { words } from "../data/words"
+import CardWord from "../components/CardWord"
 
 type GameStatus = "ready" | "playing" | "finished";
 
 
 const Game = () => {
 
-    const [palabras, setPalabras] = useState<string[]>(["Casa"]);
     const [error, setError] = useState('');
     const timerRef = useRef<TimerHandle>(null);
     const [gameStatus, setGameStatus] = useState<GameStatus>("ready");
     const [loading, setLoading] = useState(false);
     const [pendingWord, setPendingWord] = useState<string | null>(null);
+    const getRandomWord = (): string => {
+        const randomIndex = Math.floor(Math.random() * words.length);
+        return words[randomIndex];
+    };
+    const [palabras, setPalabras] = useState<string[]>([getRandomWord()]);
 
 
     useEffect(() => {
@@ -61,14 +66,16 @@ const Game = () => {
     }, [pendingWord]);
 
     const handleFinish = useCallback(() => {
+        setError('');
         setGameStatus("finished");
     }, []);
 
 
     // Reiniciar partida.
     const handleReset = () => {
-        setPalabras(["Queso"]);
+        setPalabras([getRandomWord()]);
         setGameStatus("ready");
+        setError('');
         timerRef.current?.reset();
     };
 
@@ -87,36 +94,55 @@ const Game = () => {
         setPendingWord(word);
     };
 
+    const ultimasPalabras = palabras.slice(-3);
+
     return (
         <main className="game">
             <Header />
             <div className="game-container">
-                <h1>Game</h1>
-                <Timer ref={timerRef} initialTime={15} onFinish={handleFinish} />
+                <section className="game-heading">
+                    <h1>Game</h1>
+                </section>
 
-                {error && <p className="error">{error}</p>}
-                {loading && <p>Verificando palabra...</p>}
+                <section className="timer-section">
+                    <Timer
+                        ref={timerRef}
+                        initialTime={15}
+                        onFinish={handleFinish}
+                    />
+                </section>
 
-                {/* Lista de palabras ingresadas */}
-                <ul>
-                    {palabras.map((palabra, index) => (
-                        <li key={index}>{palabra}</li>
-                    ))}
-                </ul>
+                {/* Espacio reservado para mensajes */}
+                <section className="message-section" aria-live="polite">
+                    {error && <p className="error">{error}</p>}
+                    {loading && <p>Verificando palabra...</p>}
+                </section>
 
-                {gameStatus !== "finished" && (
-                <WordForm onSubmit={handleNewWord} />
-                )}
+                <section className="words-section">
+                    <ul className="words-list">
+                        {ultimasPalabras.map((palabra) => (
+                            <CardWord key={palabra} word={palabra} />
+                        ))}
+                    </ul>
+                </section>
 
-                {gameStatus === "finished" && (
-                    <div>
-                        <h2>¡Tiempo terminado!</h2>
-                        <button onClick={handleReset}>
-                            Volver a jugar
-                        </button>
-                    </div>
-                )}
+                <section className="actions-section">
+                    {gameStatus !== "finished" && (
+                        <WordForm
+                            onError={setError}
+                            onSubmit={handleNewWord}
+                        />
+                    )}
 
+                    {gameStatus === "finished" && (
+                        <div className="game-result">
+                            <h2>¡Tiempo terminado!</h2>
+                            <button className="btn-primary" onClick={handleReset}>
+                                Volver a jugar
+                            </button>
+                        </div>
+                    )}
+                </section>
 
             </div>
         </main>  

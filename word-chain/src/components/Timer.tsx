@@ -1,6 +1,6 @@
 
 import { useState, useEffect, useImperativeHandle, forwardRef } from "react";
-
+import './styles/Timer.css'
 
 export type TimerHandle = {
     start: () => void;
@@ -54,14 +54,17 @@ export const Timer = forwardRef<TimerHandle, TimerProps>
         }
     }, [time, onFinish]);
 
-
-
-    return (
-        <div>
-            <h2>{time} segundos</h2>
-            {time === 0 && <p>¡Tiempo terminado!</p>}
-        </div>
-    );
+    const getTimerColor = () => {
+        if (time > 10) return "green";
+        if (time > 5) return "yellow";
+        return "red";
+    };
+   return (
+    <div className={`timer-display timer-${getTimerColor()}`}>
+        <span className="timer-label">TIC TAC</span>
+        <h2>{String(time).padStart(2, '0')}</h2>
+    </div>
+);
 });
 
 export default Timer;

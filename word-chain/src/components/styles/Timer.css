@@ -1,0 +1,57 @@
+
+.timer-display {
+    width: 180px;
+    height: 50px;
+    padding: 12px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+
+    background: #171717;
+    border: 4px solid #333333;
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.3),
+        inset 0 0 12px rgba(0, 0, 0, 0.5);
+
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.timer-label {
+    color: #888888;
+    font-family: monospace;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.timer-display h2 {
+    margin: 0;
+    font-family: 'Courier New', monospace;
+    font-size: 3.5rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+}
+
+/* Verde */
+.timer-green h2 {
+    color: #39f078;
+    text-shadow: 0 0 12px rgba(57, 240, 120, 0.8);
+}
+
+/* Amarillo */
+.timer-yellow h2 {
+    color: #ffdf35;
+    text-shadow: 0 0 12px rgba(255, 223, 53, 0.8);
+}
+
+/* Rojo */
+.timer-red h2 {
+    color: #ff4545;
+    text-shadow: 0 0 12px rgba(255, 69, 69, 0.8);
+}
