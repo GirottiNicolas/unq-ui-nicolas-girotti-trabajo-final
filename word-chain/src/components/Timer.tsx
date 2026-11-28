@@ -1,10 +1,39 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useImperativeHandle, forwardRef } from "react";
 
-const Timer = () => {
 
-    const [time, setTime] = useState(15);
+type TimerHandle = {
+    start: () => void;
+    pause: () => void;
+    reset: () => void;
+    restart: () => void;
+};
+
+type TimerProps = {
+    initialTime: number;
+    onFinish: () => void;
+};
+
+
+const Timer = forwardRef<TimerHandle, TimerProps>
+    (( { initialTime, onFinish }: TimerProps, ref) => {
+
+    const [time, setTime] = useState(initialTime);
     const [isRunning, setIsRunning] = useState(false);
+
+    useImperativeHandle(ref, () => ({
+            start: () => setIsRunning(true),
+            pause: () => setIsRunning(false),
+            reset: () => {
+                setIsRunning(false);
+                setTime(initialTime);
+            },
+            restart: () => {
+                setTime(initialTime);
+                setIsRunning(true);
+            }
+    }));
+
 
     useEffect(() => {
 
@@ -18,30 +47,14 @@ const Timer = () => {
 
     }, [isRunning, time]);
 
-    const handleStart = () => {
-        setIsRunning(true);
-    };
 
-    const handlePause = () => {
-        setIsRunning(false);
-    };
-
-    const handleReset = () => {
-        setIsRunning(false);
-        setTime(15);
-    };
 
     return (
         <div>
             <h2>{time} segundos</h2>
-
-            <button onClick={handleStart}>Iniciar</button>
-            <button onClick={handlePause}>Pausar</button>
-            <button onClick={handleReset}>Reiniciar</button>
-
             {time === 0 && <p>¡Tiempo terminado!</p>}
         </div>
     );
-};
+});
 
 export default Timer;

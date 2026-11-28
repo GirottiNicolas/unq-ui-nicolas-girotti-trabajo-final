@@ -30,7 +30,7 @@ const Game = () => {
             <Header />
             <div className="game-container">
                 <h1>Game</h1>
-                <Timer></Timer>
+                <Timer initialTime={15} onFinish={() => {}} />
 
                 <WordForm onSubmit={handleNewWord} /> 
                 
