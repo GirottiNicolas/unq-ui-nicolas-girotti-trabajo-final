@@ -5,19 +5,23 @@ import '../pages/styles/Game.css'
 import { validateNextWord } from "../utils/wordValidator"
 import Timer, {type TimerHandle} from "../components/Timer";
 import { validateWord } from "../services/wordService"
-
+import { words } from "../data/words"
 
 type GameStatus = "ready" | "playing" | "finished";
 
 
 const Game = () => {
 
-    const [palabras, setPalabras] = useState<string[]>(["Casa"]);
     const [error, setError] = useState('');
     const timerRef = useRef<TimerHandle>(null);
     const [gameStatus, setGameStatus] = useState<GameStatus>("ready");
     const [loading, setLoading] = useState(false);
     const [pendingWord, setPendingWord] = useState<string | null>(null);
+    const getRandomWord = (): string => {
+        const randomIndex = Math.floor(Math.random() * words.length);
+        return words[randomIndex];
+    };
+    const [palabras, setPalabras] = useState<string[]>([getRandomWord()]);
 
 
     useEffect(() => {
@@ -67,7 +71,7 @@ const Game = () => {
 
     // Reiniciar partida.
     const handleReset = () => {
-        setPalabras(["Queso"]);
+        setPalabras([getRandomWord()]);
         setGameStatus("ready");
         timerRef.current?.reset();
     };
@@ -105,7 +109,7 @@ const Game = () => {
                 </ul>
 
                 {gameStatus !== "finished" && (
-                <WordForm onSubmit={handleNewWord} />
+                <WordForm onError={setError} onSubmit={handleNewWord} />
                 )}
 
                 {gameStatus === "finished" && (

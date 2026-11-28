@@ -4,11 +4,12 @@ import {validateWord} from '../utils/wordValidator'
 
 type WordFormProps = {
     onSubmit: (word: string) => void;
+    onError: (message: string) => void;
 };
 
 // El formulario valida el formato de la palabra ingresada.
 
-const WordForm = ({ onSubmit }: WordFormProps) => {
+const WordForm = ({ onSubmit, onError }: WordFormProps) => {
     const [word, setWord] = useState('');
 
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -17,9 +18,10 @@ const WordForm = ({ onSubmit }: WordFormProps) => {
         const wordCleaned = word.trim();
         const validationError = validateWord(wordCleaned);
         if (validationError) {
-            alert(validationError);
+            onError(validationError);
             return;
         }
+        onError('');
         onSubmit(wordCleaned);
         setWord('');
     };
