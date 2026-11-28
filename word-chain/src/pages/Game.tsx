@@ -18,12 +18,12 @@ const Game = () => {
 
 
     useEffect(() => {
-
+        // La palabra inicial da comienzo al juego
         if (palabras.length === 1) {
             timerRef.current?.start();
             setGameStatus("playing");
         }
-
+        // Se agrega una palabra valida y se reinicia el timer
         if (palabras.length > 1) {
             timerRef.current?.restart();
         }
@@ -38,7 +38,7 @@ const Game = () => {
 
     // Reiniciar partida.
     const handleReset = () => {
-        setPalabras([]);
+        setPalabras(["Queso"]);
         setGameStatus("ready");
         timerRef.current?.reset();
     };
