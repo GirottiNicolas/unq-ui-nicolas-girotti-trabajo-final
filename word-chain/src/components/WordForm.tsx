@@ -6,6 +6,8 @@ type WordFormProps = {
     onSubmit: (word: string) => void;
 };
 
+// El formulario valida el formato de la palabra ingresada.
+
 const WordForm = ({ onSubmit }: WordFormProps) => {
     const [word, setWord] = useState('');
 
