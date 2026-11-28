@@ -4,6 +4,7 @@ import WordForm from "../components/WordForm"
 import '../pages/styles/Game.css'
 import { validateNextWord } from "../utils/wordValidator"
 import Timer, {type TimerHandle} from "../components/Timer";
+import { validateWord } from "../services/wordService"
 
 
 type GameStatus = "ready" | "playing" | "finished";
@@ -15,6 +16,8 @@ const Game = () => {
     const [error, setError] = useState('');
     const timerRef = useRef<TimerHandle>(null);
     const [gameStatus, setGameStatus] = useState<GameStatus>("ready");
+    const [loading, setLoading] = useState(false);
+    const [pendingWord, setPendingWord] = useState<string | null>(null);
 
 
     useEffect(() => {
@@ -30,6 +33,32 @@ const Game = () => {
 
     }, [palabras]);
 
+
+    // Validar palabra contra la API
+    useEffect(() => {
+        if (!pendingWord) return;
+
+        setLoading(true);
+
+        validateWord(pendingWord)
+            .then((exists) => {
+                if (!exists) {
+                    setError("La palabra no existe en el diccionario.");
+                    return;
+                }
+
+                setPalabras((prev) => [...prev, pendingWord]);
+                setError("");
+            })
+            .catch(() => {
+                setError("No se pudo validar la palabra. Intente más tarde");
+            })
+            .finally(() => {
+                setLoading(false);
+                setPendingWord(null);
+            });
+
+    }, [pendingWord]);
 
     const handleFinish = useCallback(() => {
         setGameStatus("finished");
@@ -55,7 +84,7 @@ const Game = () => {
             return;
         }
         setError('');
-        setPalabras((prev) => [...prev, word]);
+        setPendingWord(word);
     };
 
     return (
@@ -66,7 +95,9 @@ const Game = () => {
                 <Timer ref={timerRef} initialTime={15} onFinish={handleFinish} />
 
                 {error && <p className="error">{error}</p>}
-                
+                {loading && <p>Verificando palabra...</p>}
+
+                {/* Lista de palabras ingresadas */}
                 <ul>
                     {palabras.map((palabra, index) => (
                         <li key={index}>{palabra}</li>

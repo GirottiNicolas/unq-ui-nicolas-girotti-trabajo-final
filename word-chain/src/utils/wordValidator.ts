@@ -1,3 +1,5 @@
+
+// Validacion de palabra para formulario
 export const validateWord = (word: string): string | null => {
     const cleaned = word.trim();
 
@@ -16,7 +18,7 @@ export const validateWord = (word: string): string | null => {
     return null;
 };
 
-
+// Validacion de palabra segun las normas del juego
 export const validateNextWord = (
     previousWord: string,
     newWord: string,
