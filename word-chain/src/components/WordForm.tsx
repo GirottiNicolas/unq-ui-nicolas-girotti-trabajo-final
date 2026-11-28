@@ -1,5 +1,6 @@
-import {useState} from 'react'
+import {useRef, useState} from 'react'
 import {validateWord} from '../utils/wordValidator'
+import './styles/WordForm.css'
 
 
 type WordFormProps = {
@@ -11,6 +12,7 @@ type WordFormProps = {
 
 const WordForm = ({ onSubmit, onError }: WordFormProps) => {
     const [word, setWord] = useState('');
+    const inputRef = useRef<HTMLInputElement>(null);
 
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -19,22 +21,27 @@ const WordForm = ({ onSubmit, onError }: WordFormProps) => {
         const validationError = validateWord(wordCleaned);
         if (validationError) {
             onError(validationError);
+            inputRef.current?.focus();
             return;
         }
         onError('');
         onSubmit(wordCleaned);
         setWord('');
+        inputRef.current?.focus();
     };
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form className="word-form" onSubmit={handleSubmit}>
             <input
+                ref={inputRef}
+                autoFocus
+                className="word-input"
                 type="text"
                 value={word}
                 onChange={(e) => setWord(e.target.value)}
-                placeholder="Ingresa una palabra"
+                placeholder="Presiona enter para enviar"
             />
-            <button type="submit">Enviar</button>
+            <button className="btn-form" type="submit">Enviar</button>
         </form>
     );
 };

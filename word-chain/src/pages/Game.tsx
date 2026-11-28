@@ -6,6 +6,7 @@ import { validateNextWord } from "../utils/wordValidator"
 import Timer, {type TimerHandle} from "../components/Timer";
 import { validateWord } from "../services/wordService"
 import { words } from "../data/words"
+import CardWord from "../components/CardWord"
 
 type GameStatus = "ready" | "playing" | "finished";
 
@@ -91,6 +92,8 @@ const Game = () => {
         setPendingWord(word);
     };
 
+    const ultimasPalabras = palabras.slice(-3);
+
     return (
         <main className="game">
             <Header />
@@ -102,9 +105,9 @@ const Game = () => {
                 {loading && <p>Verificando palabra...</p>}
 
                 {/* Lista de palabras ingresadas */}
-                <ul>
-                    {palabras.map((palabra, index) => (
-                        <li key={index}>{palabra}</li>
+                <ul className="words-list">
+                    {ultimasPalabras.map((palabra, index) => (
+                       <CardWord key={palabra} word={palabra} />
                     ))}
                 </ul>
 
@@ -115,7 +118,7 @@ const Game = () => {
                 {gameStatus === "finished" && (
                     <div>
                         <h2>¡Tiempo terminado!</h2>
-                        <button onClick={handleReset}>
+                        <button className="btn-primary" onClick={handleReset}>
                             Volver a jugar
                         </button>
                     </div>

@@ -26,3 +26,13 @@
     box-sizing: border-box;
     
 }
+
+
+.words-list {
+    display: flex;
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    
+}
+
