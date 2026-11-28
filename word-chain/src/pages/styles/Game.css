@@ -95,6 +95,7 @@
     flex-direction: column;
     align-items: center;
     gap: 8px;
+    margin-top: 25px;
 }
 
 .game-result h2 {
