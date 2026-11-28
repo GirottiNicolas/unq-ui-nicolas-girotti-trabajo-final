@@ -66,6 +66,7 @@ const Game = () => {
     }, [pendingWord]);
 
     const handleFinish = useCallback(() => {
+        setError('');
         setGameStatus("finished");
     }, []);
 
@@ -74,6 +75,7 @@ const Game = () => {
     const handleReset = () => {
         setPalabras([getRandomWord()]);
         setGameStatus("ready");
+        setError('');
         timerRef.current?.reset();
     };
 
@@ -98,32 +100,49 @@ const Game = () => {
         <main className="game">
             <Header />
             <div className="game-container">
-                <h1>Game</h1>
-                <Timer ref={timerRef} initialTime={15} onFinish={handleFinish} />
+                <section className="game-heading">
+                    <h1>Game</h1>
+                </section>
 
-                {error && <p className="error">{error}</p>}
-                {loading && <p>Verificando palabra...</p>}
+                <section className="timer-section">
+                    <Timer
+                        ref={timerRef}
+                        initialTime={15}
+                        onFinish={handleFinish}
+                    />
+                </section>
 
-                {/* Lista de palabras ingresadas */}
-                <ul className="words-list">
-                    {ultimasPalabras.map((palabra, index) => (
-                       <CardWord key={palabra} word={palabra} />
-                    ))}
-                </ul>
+                {/* Espacio reservado para mensajes */}
+                <section className="message-section" aria-live="polite">
+                    {error && <p className="error">{error}</p>}
+                    {loading && <p>Verificando palabra...</p>}
+                </section>
 
-                {gameStatus !== "finished" && (
-                <WordForm onError={setError} onSubmit={handleNewWord} />
-                )}
+                <section className="words-section">
+                    <ul className="words-list">
+                        {ultimasPalabras.map((palabra) => (
+                            <CardWord key={palabra} word={palabra} />
+                        ))}
+                    </ul>
+                </section>
 
-                {gameStatus === "finished" && (
-                    <div>
-                        <h2>¡Tiempo terminado!</h2>
-                        <button className="btn-primary" onClick={handleReset}>
-                            Volver a jugar
-                        </button>
-                    </div>
-                )}
+                <section className="actions-section">
+                    {gameStatus !== "finished" && (
+                        <WordForm
+                            onError={setError}
+                            onSubmit={handleNewWord}
+                        />
+                    )}
 
+                    {gameStatus === "finished" && (
+                        <div className="game-result">
+                            <h2>¡Tiempo terminado!</h2>
+                            <button className="btn-primary" onClick={handleReset}>
+                                Volver a jugar
+                            </button>
+                        </div>
+                    )}
+                </section>
 
             </div>
         </main>  
