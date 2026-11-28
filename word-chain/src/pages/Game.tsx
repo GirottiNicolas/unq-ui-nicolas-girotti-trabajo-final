@@ -24,6 +24,7 @@ const Game = () => {
     };
     const [palabras, setPalabras] = useState<string[]>([getRandomWord()]);
 
+    const [points, setPoints] = useState(0);
 
     useEffect(() => {
         // La palabra inicial da comienzo al juego
@@ -53,6 +54,7 @@ const Game = () => {
                 }
 
                 setPalabras((prev) => [...prev, pendingWord]);
+                setPoints((prev) => prev + pendingWord.length);
                 setError("");
             })
             .catch(() => {
@@ -76,6 +78,7 @@ const Game = () => {
         setPalabras([getRandomWord()]);
         setGameStatus("ready");
         setError('');
+        setPoints(0);
         timerRef.current?.reset();
     };
 
@@ -137,6 +140,7 @@ const Game = () => {
                     {gameStatus === "finished" && (
                         <div className="game-result">
                             <h2>¡Tiempo terminado!</h2>
+                            <h2>Puntos: {points}</h2>
                             <button className="btn-primary" onClick={handleReset}>
                                 Volver a jugar
                             </button>

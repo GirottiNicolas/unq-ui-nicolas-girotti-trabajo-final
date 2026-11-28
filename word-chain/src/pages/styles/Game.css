@@ -16,7 +16,7 @@
     flex: 1;
 
     display: grid;
-    grid-template-rows: 40px 55px 0px 130px 70px;
+    grid-template-rows: 40px 55px 35px 130px 70px;
 
     justify-items: center;
     align-content: start;
@@ -55,6 +55,7 @@
 
 .words-section {
     width: 100%;
+    min-width: 0;
     height: 130px;
 
     display: flex;
@@ -64,13 +65,19 @@
 
 .words-list {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
     align-items: center;
     gap: 12px;
 
+    width: max-content;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+
     list-style: none;
-    padding: 0;
+    padding: 10px;
     margin: 0;
 }
 
@@ -92,4 +99,31 @@
 
 .game-result h2 {
     margin: 0;
+}
+
+@media (max-width: 600px) {
+    .game-container {
+        padding-inline: 1rem;
+    }
+
+    .words-list {
+        width: 100%;
+        justify-content: center;
+        overflow-x: hidden;
+    }
+
+    .words-list > .card-word:nth-last-child(n + 3) {
+        display: none;
+    }
+
+    .words-list > .card-word {
+        flex: 0 1 calc((100% - 12px) / 2);
+        width: calc((100% - 12px) / 2);
+        min-width: 0;
+        padding: 8px;
+    }
+
+    .words-list > .card-word p {
+        font-size: clamp(0.75rem, 4vw, 1.25rem);
+    }
 }

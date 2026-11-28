@@ -24,17 +24,21 @@
 
 .card-word p {
     margin: 0;
-    font-size: 1.2rem;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 1.5rem;
     font-weight: bold;
     color: #333333;
     text-transform: capitalize;
+    overflow-wrap: anywhere;
+    text-align: center;
 }
 
 
 @keyframes cardEnter {
     from {
         opacity: 0;
-        transform: translateY(25px) scale(0.9);
+        transform: translateY(8px) scale(0.9);
     }
 
     to {
