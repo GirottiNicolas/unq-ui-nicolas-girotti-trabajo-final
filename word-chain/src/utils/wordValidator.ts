@@ -19,7 +19,8 @@ export const validateWord = (word: string): string | null => {
 
 export const validateNextWord = (
     previousWord: string,
-    newWord: string
+    newWord: string,
+    palabras: string[]
 ): string | null => {
 
     const lastLetter = previousWord
@@ -34,6 +35,15 @@ export const validateNextWord = (
 
     if (firstLetter !== lastLetter) {
         return `La palabra debe comenzar con la letra "${lastLetter}".`;
+    }
+
+     // Evitar palabras repetidas.
+    const repetida = palabras.some(
+        palabra => palabra.toLowerCase() === newWord.toLowerCase()
+    );
+
+    if (repetida) {
+        return 'Ya has ingresado esa palabra.';
     }
 
     return null;

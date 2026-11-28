@@ -2,7 +2,7 @@
 import { useState, useEffect, useImperativeHandle, forwardRef } from "react";
 
 
-type TimerHandle = {
+export type TimerHandle = {
     start: () => void;
     pause: () => void;
     reset: () => void;
@@ -15,7 +15,7 @@ type TimerProps = {
 };
 
 
-const Timer = forwardRef<TimerHandle, TimerProps>
+export const Timer = forwardRef<TimerHandle, TimerProps>
     (( { initialTime, onFinish }: TimerProps, ref) => {
 
     const [time, setTime] = useState(initialTime);
@@ -46,6 +46,13 @@ const Timer = forwardRef<TimerHandle, TimerProps>
         return () => clearInterval(interval);
 
     }, [isRunning, time]);
+
+    // Notificar a Game cuando el tiempo termina.
+    useEffect(() => {
+        if (time === 0) {
+            onFinish();
+        }
+    }, [time, onFinish]);
 
 
 
