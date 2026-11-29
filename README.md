@@ -7,7 +7,7 @@
 (Nota: Si se opto por descargar el release, extraer carpeta y saltar al paso 3)
 ## 1- Clonar el repositorio: 
 ```
-https://github.com/GirottiNicolas/unq-ui-nicolas-girotti-trabajo-final.git
+git clone https://github.com/GirottiNicolas/unq-ui-nicolas-girotti-trabajo-final.git
 ```
 
 
