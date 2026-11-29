@@ -4,40 +4,40 @@
 - Node.js
 
 ## Para levantar la aplicacion:
-
-## Clonar el repositorio: 
+(Nota: Si se opto por descargar el release, extraer carpeta y saltar al paso 3)
+## 1- Clonar el repositorio: 
 ```
 https://github.com/GirottiNicolas/unq-ui-nicolas-girotti-trabajo-final.git
 ```
 
 
-## Una vez clonado. Entrar a la carpeta del proyecto clonado 
+## 2- Una vez clonado. Entrar a la carpeta del proyecto clonado 
 ```
 cd unq-ui-nicolas-girotti-trabajo-final/
 
 ```
 
-## Moverse a la carpeta word-chain
+## 3- Moverse a la carpeta word-chain
 ```
 cd word-chain
 ```
 
-## Instalar dependencias
+## 4- Instalar dependencias
 ```
 npm install
 ```
 
-## Crear un archivo .env con la siguiente variable
+## 5- Crear un archivo .env con la siguiente variable
 ```
 VITE_API_URL=https://word-api-hmlg.vercel.app/api
 ```
 
-## Desde la carpeta word-chain, ejecutar:
+## 6- Desde la carpeta word-chain, ejecutar:
 ```
 npm run build
 
 ```
-## Luego ya podemos ejecutar el juego con:
+## 7- Luego ya podemos ejecutar el juego con:
 ```
 npm start 
 ```
