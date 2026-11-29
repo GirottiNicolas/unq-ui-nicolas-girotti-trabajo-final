@@ -1,5 +1,5 @@
-import Header from '../components/Header'
 import { Link } from 'react-router-dom'
+import PageContainer from '../components/PageContainer'
 import { getBestScores, type LeaderboardEntry } from '../services/leaderboardService'
 import './styles/LeaderBoard.css'
 
@@ -14,9 +14,7 @@ export const Leaderboard = () => {
     }
 
     return (
-        <main className="leaderboard-page">
-            <Header />
-            <div className="leaderboard-container">
+        <PageContainer contentClassName="leaderboard-container">
                 <h1>Tablero de líderes</h1>
                 {loadError ? (
                     <p role="alert">No se pudieron cargar los puntajes guardados.</p>
@@ -50,7 +48,6 @@ export const Leaderboard = () => {
                         </table>
                     </div>
                 )}
-            </div>
-        </main>
+        </PageContainer>
     )
 }
