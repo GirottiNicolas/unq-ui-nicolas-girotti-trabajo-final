@@ -12,6 +12,10 @@ https://github.com/GirottiNicolas/unq-ui-nicolas-girotti-trabajo-final.git
 
 
 ## Una vez clonado. Entrar a la carpeta del proyecto clonado 
+```
+cd unq-ui-nicolas-girotti-trabajo-final/
+
+```
 
 ## Moverse a la carpeta word-chain
 ```
