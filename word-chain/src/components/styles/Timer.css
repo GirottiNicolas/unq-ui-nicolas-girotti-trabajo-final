@@ -1,14 +1,14 @@
 
 .timer-display {
     width: 180px;
-    height: 50px;
-    padding: 12px 20px;
+    height: 86px;
+    padding: 4px 14px;
 
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
+    gap: 1px;
 
     background: #171717;
     border: 4px solid #333333;
@@ -32,10 +32,28 @@
 .timer-display h2 {
     margin: 0;
     font-family: 'Courier New', monospace;
-    font-size: 3.5rem;
+    font-size: clamp(2.5rem, 3.75vw, 3rem);
     font-weight: 900;
     font-variant-numeric: tabular-nums;
-    line-height: 1.1;
+    line-height: 1;
+}
+
+.score-display h2 {
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.score-display-overload h2 {
+    animation: scoreExtremeGlow 800ms ease-in-out infinite alternate;
+}
+
+@keyframes scoreExtremeGlow {
+    from {
+        text-shadow: 0 0 14px rgba(255, 31, 31, 0.95), 0 0 24px rgba(255, 0, 0, 0.7);
+    }
+
+    to {
+        text-shadow: 0 0 24px rgba(255, 20, 20, 1), 0 0 42px rgba(255, 0, 0, 0.9);
+    }
 }
 
 /* Verde */
@@ -54,4 +72,11 @@
 .timer-red h2 {
     color: #ff4545;
     text-shadow: 0 0 12px rgba(255, 69, 69, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .score-display-overload h2 {
+        animation: none;
+        text-shadow: 0 0 20px rgba(255, 20, 20, 0.95);
+    }
 }
