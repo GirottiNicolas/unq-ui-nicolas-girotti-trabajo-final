@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react"
+import type { FormEvent } from "react"
 import Header from "../components/Header"
 import WordForm from "../components/WordForm"
 import '../pages/styles/Game.css'
 import { validateNextWord } from "../utils/wordValidator"
 import Timer, {type TimerHandle} from "../components/Timer";
 import { validateWord } from "../services/wordService"
+import { saveScore } from "../services/leaderboardService"
 import { words } from "../data/words"
 import CardWord from "../components/CardWord"
 
@@ -18,12 +20,15 @@ const Game = () => {
     const [gameStatus, setGameStatus] = useState<GameStatus>("ready");
     const [loading, setLoading] = useState(false);
     const [pendingWord, setPendingWord] = useState<string | null>(null);
+    const [playerName, setPlayerName] = useState('');
+    const [scoreSaved, setScoreSaved] = useState(false);
     const getRandomWord = (): string => {
         const randomIndex = Math.floor(Math.random() * words.length);
         return words[randomIndex];
     };
     const [palabras, setPalabras] = useState<string[]>([getRandomWord()]);
 
+    const [points, setPoints] = useState(0);
 
     useEffect(() => {
         // La palabra inicial da comienzo al juego
@@ -53,6 +58,7 @@ const Game = () => {
                 }
 
                 setPalabras((prev) => [...prev, pendingWord]);
+                setPoints((prev) => prev + pendingWord.length);
                 setError("");
             })
             .catch(() => {
@@ -70,12 +76,34 @@ const Game = () => {
         setGameStatus("finished");
     }, []);
 
+    const handleSaveScore = (event: FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        const name = playerName.trim();
+
+        if (!name) {
+            setError("Ingresa un nombre para guardar el puntaje.");
+            return;
+        }
+
+        try {
+            saveScore(name, points);
+            setPlayerName(name);
+            setScoreSaved(true);
+            setError('');
+        } catch {
+            setError("No se pudo guardar el puntaje en este navegador.");
+        }
+    };
+
 
     // Reiniciar partida.
     const handleReset = () => {
         setPalabras([getRandomWord()]);
         setGameStatus("ready");
         setError('');
+        setPoints(0);
+        setPlayerName('');
+        setScoreSaved(false);
         timerRef.current?.reset();
     };
 
@@ -137,6 +165,29 @@ const Game = () => {
                     {gameStatus === "finished" && (
                         <div className="game-result">
                             <h2>¡Tiempo terminado!</h2>
+                            <h2>Puntos: {points}</h2>
+                            {scoreSaved ? (
+                                <p role="status">Puntaje guardado en el tablero.</p>
+                            ) : (
+                                <form className="score-form" onSubmit={handleSaveScore}>
+                                    <label className="visually-hidden" htmlFor="score-player-name">
+                                        Nombre para el puntaje
+                                    </label>
+                                    <input
+                                        id="score-player-name"
+                                        type="text"
+                                        value={playerName}
+                                        onChange={(event) => setPlayerName(event.target.value)}
+                                        placeholder="Tu nombre"
+                                        autoComplete="nickname"
+                                        maxLength={30}
+                                        required
+                                    />
+                                    <button className="btn-leaderboard" type="submit">
+                                        Guardar puntaje
+                                    </button>
+                                </form>
+                            )}
                             <button className="btn-primary" onClick={handleReset}>
                                 Volver a jugar
                             </button>
