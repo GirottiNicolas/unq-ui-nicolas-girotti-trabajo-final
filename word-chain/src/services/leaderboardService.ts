@@ -1,4 +1,5 @@
 const STORAGE_KEY = "word-chain-best-scores";
+const MAX_SCORES = 10;
 
 export type LeaderboardEntry = {
     name: string;
@@ -36,8 +37,11 @@ export const getBestScores = (): LeaderboardEntry[] => {
         throw new Error("Los puntajes guardados tienen un formato inválido.");
     }
 
-    return [...scores].sort((first, second) => second.score - first.score);
+    return [...scores]
+        .sort((first, second) => second.score - first.score)
+        .slice(0, MAX_SCORES);
 };
+
 
 export const saveScore = (name: string, score: number): void => {
     const trimmedName = name.trim();
@@ -46,8 +50,12 @@ export const saveScore = (name: string, score: number): void => {
     }
 
     const scores = getBestScores();
+
     scores.push({ name: trimmedName, score });
+
     scores.sort((first, second) => second.score - first.score);
 
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(scores));
+    const bestScores = scores.slice(0, MAX_SCORES);
+
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(bestScores));
 };
