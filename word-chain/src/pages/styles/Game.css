@@ -23,7 +23,7 @@
 .game-play-area {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 40px 55px 35px 130px minmax(70px, 1fr);
+    grid-template-rows: 40px 92px 35px 130px minmax(70px, 1fr);
     justify-items: stretch;
     align-content: start;
     align-items: center;
@@ -66,6 +66,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 12px;
 }
 
 .message-section {
@@ -273,7 +274,7 @@
     }
 
     .game-play-area {
-        grid-template-rows: 36px 48px 32px 112px minmax(70px, 1fr);
+        grid-template-rows: 36px 92px 32px 112px minmax(70px, 1fr);
         row-gap: 6px;
     }
 
@@ -342,7 +343,12 @@
     }
 
     .game-play-area {
-        grid-template-rows: 36px 48px 32px 100px minmax(70px, 1fr);
+        grid-template-rows: 36px 178px 32px 100px minmax(70px, 1fr);
+    }
+
+    .timer-section {
+        flex-direction: column;
+        gap: 6px;
     }
 
     .words-section {

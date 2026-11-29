@@ -127,6 +127,9 @@ const Game = () => {
     const historialInvertido = palabras
         .map((palabra, index) => ({ palabra, index }))
         .reverse();
+    const scoreHue = Math.max(0, 120 - (Math.min(points, 150) / 150) * 120);
+    const scoreColor = `hsl(${scoreHue} 90% 55%)`;
+    const scoreGlow = `0 0 12px hsl(${scoreHue} 100% 55% / 0.8)`;
 
     return (
         <PageContainer contentClassName="game-page-content">
@@ -151,6 +154,14 @@ const Game = () => {
                             initialTime={15}
                             onFinish={handleFinish}
                         />
+                        <div
+                            className={`timer-display score-display${points > 150 ? ' score-display-overload' : ''}`}
+                            aria-live="polite"
+                            aria-atomic="true"
+                        >
+                            <span className="timer-label">PUNTAJE</span>
+                            <h2 style={{ color: scoreColor, textShadow: scoreGlow }}>{points}</h2>
+                        </div>
                     </section>
 
                     {/* Espacio reservado para mensajes */}
