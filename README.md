@@ -4,8 +4,11 @@
 - Node.js
 
 ## Para levantar la aplicacion:
-- Clonar el repositorio: 
-- https://github.com/GirottiNicolas/unq-ui-nicolas-girotti-trabajo-final.git
+
+## Clonar el repositorio: 
+```
+https://github.com/GirottiNicolas/unq-ui-nicolas-girotti-trabajo-final.git
+```
 
 
 ## Una vez clonado. Entrar a la carpeta del proyecto clonado 
