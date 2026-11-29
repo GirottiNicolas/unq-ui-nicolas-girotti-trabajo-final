@@ -27,7 +27,7 @@ cd word-chain
 npm install
 ```
 
-## 5- Crear un archivo .env con la siguiente variable
+## 5- Crear un archivo .env con la siguiente variable (en la carpeta actual: /word-chain)
 ```
 VITE_API_URL=https://word-api-hmlg.vercel.app/api
 ```
