@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import type { FormEvent } from "react"
-import Header from "../components/Header"
+import PageContainer from "../components/PageContainer"
 import WordForm from "../components/WordForm"
 import '../pages/styles/Game.css'
 import { validateNextWord } from "../utils/wordValidator"
@@ -125,9 +125,7 @@ const Game = () => {
     const ultimasPalabras = palabras.slice(-3);
 
     return (
-        <main className="game">
-            <Header />
-            <div className="game-container">
+        <PageContainer contentClassName="game-container">
                 <section className="game-heading">
                     <h1>Game</h1>
                 </section>
@@ -195,8 +193,7 @@ const Game = () => {
                     )}
                 </section>
 
-            </div>
-        </main>  
+        </PageContainer>
     )
 }
 

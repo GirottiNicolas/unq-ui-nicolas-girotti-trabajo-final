@@ -1,14 +1,12 @@
 import { Link } from "react-router-dom";
 import CardWord from "../components/CardWord";
-import Header from "../components/Header";
+import PageContainer from "../components/PageContainer";
 import '../pages/styles/Home.css'
 
 
 const Home = () => {
     return (
-        <main className="home">
-        <Header />
-        <div className="home-container">
+        <PageContainer contentClassName="home-container">
             <h1>Palabras encadenadas</h1>
             <p>¿Cómo jugar?</p>
             <p>
@@ -16,11 +14,11 @@ const Home = () => {
                 La siguiente palabra tiene que comenzar con ella.
             </p>
             {/* Tarjetas de palabras de ejemplo */}
-            <main className="cards-container">
+            <section className="cards-container">
                 <CardWord word="Casa" />
                 <CardWord word="Arbol" />
                 <CardWord word="Luna" />
-            </main>
+            </section>
             
 
            <Link to="/game" className="btn-primary">
@@ -29,8 +27,7 @@ const Home = () => {
             <Link to="/leaderboard" className="btn-leaderboard">
                 Ver tablero historico
             </Link>
-        </div>
-        </main>
+        </PageContainer>
     )
 }
 

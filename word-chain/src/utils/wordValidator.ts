@@ -18,6 +18,9 @@ export const validateWord = (word: string): string | null => {
     return null;
 };
 
+const normalizeForComparison = (word: string): string =>
+    word.toLowerCase().normalize("NFD").replace(/[\u0301\u0308]/g, "");
+
 // Validacion de palabra segun las normas del juego
 export const validateNextWord = (
     previousWord: string,
@@ -25,23 +28,18 @@ export const validateNextWord = (
     palabras: string[]
 ): string | null => {
 
-    const lastLetter = previousWord
-        .trim()
-        .slice(-1)
-        .toLowerCase();
+    const previousLastLetter = previousWord.trim().slice(-1);
+    const lastLetter = normalizeForComparison(previousLastLetter);
 
-    const firstLetter = newWord
-        .trim()
-        .charAt(0)
-        .toLowerCase();
+    const firstLetter = normalizeForComparison(newWord.trim().charAt(0));
 
     if (firstLetter !== lastLetter) {
-        return `La palabra debe comenzar con la letra "${lastLetter}".`;
+        return `La palabra debe comenzar con la letra "${previousLastLetter.toLowerCase()}".`;
     }
 
      // Evitar palabras repetidas.
     const repetida = palabras.some(
-        palabra => palabra.toLowerCase() === newWord.toLowerCase()
+        palabra => normalizeForComparison(palabra) === normalizeForComparison(newWord)
     );
 
     if (repetida) {
