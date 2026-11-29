@@ -2,9 +2,9 @@ import '../components/styles/CardWord.css'
 
 
 
-const CardWord = ({ word }: { word: string }) => {
+const CardWord = ({ word, compact = false }: { word: string; compact?: boolean }) => {
     return (
-        <div className="card-word">
+        <div className={`card-word${compact ? ' card-word-compact' : ''}`}>
             <p>{word}</p>
         </div>
     )

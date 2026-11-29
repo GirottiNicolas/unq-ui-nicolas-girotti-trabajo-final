@@ -34,6 +34,17 @@
     text-align: center;
 }
 
+.card-word-compact {
+    width: 100%;
+    min-height: 24px;
+    padding: 3px 6px;
+    border-radius: 6px;
+}
+
+.card-word-compact p {
+    font-size: clamp(0.55rem, 1.5vh, 0.85rem);
+}
+
 
 @keyframes cardEnter {
     from {
