@@ -39,6 +39,7 @@
     min-height: 24px;
     padding: 3px 6px;
     border-radius: 6px;
+    animation: none;
 }
 
 .card-word-compact p {

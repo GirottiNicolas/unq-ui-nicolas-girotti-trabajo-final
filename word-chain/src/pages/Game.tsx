@@ -124,6 +124,9 @@ const Game = () => {
     };
 
     const ultimasPalabras = palabras.slice(-3);
+    const historialInvertido = palabras
+        .map((palabra, index) => ({ palabra, index }))
+        .reverse();
 
     return (
         <PageContainer contentClassName="game-page-content">
@@ -208,11 +211,14 @@ const Game = () => {
                 <aside id="word-chain" className="word-history" aria-label="Historial completo de palabras" hidden={!chainVisible}>
                     <h2>Historial completo</h2>
                     <ol className="word-chain-list">
-                        {palabras.map((palabra, index) => (
-                            <li className="word-chain-item" key={`${index}-${palabra}`}>
+                        {historialInvertido.map(({ palabra, index }) => (
+                            <li
+                                className={`word-chain-item${index === palabras.length - 1 && index > 0 ? ' word-chain-item-drop' : ''}`}
+                                key={`${index}-${palabra}`}
+                            >
                                 <CardWord word={palabra} compact />
                                 {index < palabras.length - 1 && (
-                                    <span className="word-chain-arrow" aria-hidden="true">↓</span>
+                                    <span className="word-chain-arrow" aria-hidden="true">↑</span>
                                 )}
                             </li>
                         ))}
