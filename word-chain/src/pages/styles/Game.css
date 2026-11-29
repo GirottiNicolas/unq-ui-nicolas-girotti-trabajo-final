@@ -321,15 +321,6 @@
         text-align: center;
     }
 
-    .score-form {
-        flex-wrap: wrap;
-    }
-
-    .score-form input,
-    .score-form .btn-leaderboard {
-        width: 100%;
-    }
-
     .word-chain-item .card-word-compact {
         padding-inline: 2px;
     }
@@ -343,7 +334,8 @@
     }
 
     .game-play-area {
-        grid-template-rows: 36px 178px 32px 100px minmax(70px, 1fr);
+        grid-template-rows: 32px 178px 24px 80px minmax(120px, 1fr);
+        row-gap: 4px;
     }
 
     .timer-section {
@@ -351,8 +343,12 @@
         gap: 6px;
     }
 
+    .message-section {
+        height: 24px;
+    }
+
     .words-section {
-        height: 100px;
+        height: 80px;
     }
 
     .words-list {
@@ -364,6 +360,36 @@
         width: calc((100% - 8px) / 3);
         min-height: 54px;
         padding: 6px;
+    }
+
+    .game-result {
+        gap: 4px;
+    }
+
+    .game-result h2 {
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    .score-form {
+        flex-wrap: nowrap;
+        gap: 4px;
+    }
+
+    .score-form input {
+        width: auto;
+        flex: 1 1 0;
+        padding: 8px;
+        font-size: 0.8rem;
+    }
+
+    .score-form .btn-leaderboard {
+        width: auto;
+        flex: 0 0 auto;
+        margin-top: 0;
+        padding: 8px 6px;
+        font-size: 0.65rem;
+        white-space: nowrap;
     }
 }
 

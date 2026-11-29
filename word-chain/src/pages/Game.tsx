@@ -11,15 +11,21 @@ import { words } from "../data/words"
 import CardWord from "../components/CardWord"
 
 type GameStatus = "ready" | "playing" | "finished";
+type PendingWord = {
+    word: string;
+    requestId: number;
+};
 
 
 const Game = () => {
 
     const [error, setError] = useState('');
     const timerRef = useRef<TimerHandle>(null);
+    const validationRequestIdRef = useRef(0);
+    const gameFinishedRef = useRef(false);
     const [gameStatus, setGameStatus] = useState<GameStatus>("ready");
     const [loading, setLoading] = useState(false);
-    const [pendingWord, setPendingWord] = useState<string | null>(null);
+    const [pendingWord, setPendingWord] = useState<PendingWord | null>(null);
     const [playerName, setPlayerName] = useState('');
     const [scoreSaved, setScoreSaved] = useState(false);
     const [chainVisible, setChainVisible] = useState(true);
@@ -33,6 +39,8 @@ const Game = () => {
 
     useEffect(() => {
         // La palabra inicial da comienzo al juego
+        if (gameFinishedRef.current) return;
+
         if (palabras.length === 1) {
             timerRef.current?.start();
             setGameStatus("playing");
@@ -49,23 +57,28 @@ const Game = () => {
     useEffect(() => {
         if (!pendingWord) return;
 
+        const { word, requestId } = pendingWord;
         setLoading(true);
 
-        validateWord(pendingWord)
+        validateWord(word)
             .then((exists) => {
+                if (requestId !== validationRequestIdRef.current || gameFinishedRef.current) return;
+
                 if (!exists) {
                     setError("La palabra no existe en el diccionario.");
                     return;
                 }
 
-                setPalabras((prev) => [...prev, pendingWord]);
-                setPoints((prev) => prev + pendingWord.length);
+                setPalabras((prev) => [...prev, word]);
+                setPoints((prev) => prev + word.length);
                 setError("");
             })
             .catch(() => {
+                if (requestId !== validationRequestIdRef.current || gameFinishedRef.current) return;
                 setError("No se pudo validar la palabra. Intente más tarde");
             })
             .finally(() => {
+                if (requestId !== validationRequestIdRef.current) return;
                 setLoading(false);
                 setPendingWord(null);
             });
@@ -73,6 +86,11 @@ const Game = () => {
     }, [pendingWord]);
 
     const handleFinish = useCallback(() => {
+        gameFinishedRef.current = true;
+        validationRequestIdRef.current += 1;
+        timerRef.current?.pause();
+        setPendingWord(null);
+        setLoading(false);
         setError('');
         setGameStatus("finished");
     }, []);
@@ -99,6 +117,10 @@ const Game = () => {
 
     // Reiniciar partida.
     const handleReset = () => {
+        validationRequestIdRef.current += 1;
+        gameFinishedRef.current = false;
+        setPendingWord(null);
+        setLoading(false);
         setPalabras([getRandomWord()]);
         setGameStatus("ready");
         setError('');
@@ -113,14 +135,17 @@ const Game = () => {
         const previousWord = palabras[palabras.length - 1];
         const validationError = validateNextWord(previousWord, word, palabras);
 
-        if (!word || gameStatus === "finished") return;
+        if (!word || gameStatus === "finished" || gameFinishedRef.current) return;
 
         if (validationError) {
             setError(validationError);
             return;
         }
         setError('');
-        setPendingWord(word);
+        setPendingWord({
+            word,
+            requestId: ++validationRequestIdRef.current,
+        });
     };
 
     const ultimasPalabras = palabras.slice(-3);
