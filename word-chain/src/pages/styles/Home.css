@@ -52,7 +52,7 @@
     transition: background-color 0.2s ease;
 }
 
-.btn-warning {
+.btn-leaderboard {
     display: inline-block;
 
     padding: 12px 24px;
@@ -75,6 +75,6 @@
     background-color: hsl(2, 95%, 59%);
 }
 
-.btn-warning:hover {
+.btn-leaderboard:hover {
     background-color: hsl(120, 65%, 50%);
 }

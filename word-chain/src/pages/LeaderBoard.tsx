@@ -1,10 +1,10 @@
 import Header from '../components/Header'
 import { Link } from 'react-router-dom'
-import { getBestScores } from '../services/leaderboardService'
+import { getBestScores, type LeaderboardEntry } from '../services/leaderboardService'
 import './styles/LeaderBoard.css'
 
 export const Leaderboard = () => {
-    let scores: number[] = []
+    let scores: LeaderboardEntry[] = []
     let loadError = false
 
     try {
@@ -34,13 +34,15 @@ export const Leaderboard = () => {
                             <thead>
                                 <tr>
                                     <th scope="col">Puesto</th>
+                                    <th scope="col">Jugador</th>
                                     <th scope="col">Puntaje</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                {scores.map((score, index) => (
-                                    <tr key={`${score}-${index}`}>
+                                {scores.map(({ name, score }, index) => (
+                                    <tr key={`${name}-${score}-${index}`}>
                                         <td>{index + 1}</td>
+                                        <td>{name}</td>
                                         <td>{score}</td>
                                     </tr>
                                 ))}

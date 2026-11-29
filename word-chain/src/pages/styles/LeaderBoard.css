@@ -71,6 +71,13 @@
 }
 
 .leaderboard-table th {
-    background-color: #ce6460;
+    background-color: #179236;
     color: #ffffff;
+}
+
+@media (max-width: 600px) {
+    .leaderboard-table th,
+    .leaderboard-table td {
+        padding: 0.65rem 0.5rem;
+    }
 }

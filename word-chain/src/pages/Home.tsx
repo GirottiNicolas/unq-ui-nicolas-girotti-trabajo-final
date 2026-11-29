@@ -26,7 +26,7 @@ const Home = () => {
            <Link to="/game" className="btn-primary">
                 Comenzar el juego
             </Link>
-            <Link to="/leaderboard" className="btn-warning">
+            <Link to="/leaderboard" className="btn-leaderboard">
                 Ver tablero historico
             </Link>
         </div>
