@@ -5,6 +5,7 @@ import '../pages/styles/Game.css'
 import { validateNextWord } from "../utils/wordValidator"
 import Timer, {type TimerHandle} from "../components/Timer";
 import { validateWord } from "../services/wordService"
+import { saveScore } from "../services/leaderboardService"
 import { words } from "../data/words"
 import CardWord from "../components/CardWord"
 
@@ -15,6 +16,7 @@ const Game = () => {
 
     const [error, setError] = useState('');
     const timerRef = useRef<TimerHandle>(null);
+    const scoreSavedRef = useRef(false);
     const [gameStatus, setGameStatus] = useState<GameStatus>("ready");
     const [loading, setLoading] = useState(false);
     const [pendingWord, setPendingWord] = useState<string | null>(null);
@@ -68,13 +70,23 @@ const Game = () => {
     }, [pendingWord]);
 
     const handleFinish = useCallback(() => {
-        setError('');
+        if (scoreSavedRef.current) return;
+        scoreSavedRef.current = true;
+
+        try {
+            saveScore(points);
+            setError('');
+        } catch {
+            setError("No se pudo guardar el puntaje en este navegador.");
+        }
+
         setGameStatus("finished");
-    }, []);
+    }, [points]);
 
 
     // Reiniciar partida.
     const handleReset = () => {
+        scoreSavedRef.current = false;
         setPalabras([getRandomWord()]);
         setGameStatus("ready");
         setError('');
