@@ -34,6 +34,11 @@ VITE_API_URL=https://word-api-hmlg.vercel.app/api
 
 ## Desde la carpeta word-chain, ejecutar:
 ```
+npm run build
+
+```
+## Luego ya podemos ejecutar el juego con:
+```
 npm start 
 ```
 O tambien:
