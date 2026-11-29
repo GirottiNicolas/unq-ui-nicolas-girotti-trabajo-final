@@ -1,0 +1,88 @@
+.header {
+    width: 100%;
+    height: 64px;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px 24px;
+
+    background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+    box-shadow: 0 2px 10px rgba(67, 56, 202, 0.2);
+}
+
+.header-link {
+    padding: 8px 16px;
+
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.header-link:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.logo-word {
+    display: inline-block;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+.logo-button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.logo-word {
+    display: inline-flex;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.logo-letter {
+    display: inline-block;
+    animation: rollerCoaster 1s ease-in-out both;
+}
+
+.logo-letter:nth-child(1)  { animation-delay: 0s; }
+.logo-letter:nth-child(2)  { animation-delay: 0.05s; }
+.logo-letter:nth-child(3)  { animation-delay: 0.10s; }
+.logo-letter:nth-child(4)  { animation-delay: 0.15s; }
+.logo-letter:nth-child(5)  { animation-delay: 0.20s; }
+.logo-letter:nth-child(6)  { animation-delay: 0.25s; }
+.logo-letter:nth-child(7)  { animation-delay: 0.30s; }
+.logo-letter:nth-child(8)  { animation-delay: 0.35s; }
+.logo-letter:nth-child(9)  { animation-delay: 0.40s; }
+.logo-letter:nth-child(10) { animation-delay: 0.45s; }
+
+@keyframes rollerCoaster {
+    0% {
+        transform: translateY(0);
+    }
+    20% {
+        transform: translateY(-15px) rotate(-3deg);
+    }
+    40% {
+        transform: translateY(8px) rotate(3deg);
+    }
+    60% {
+        transform: translateY(-7px) rotate(-2deg);
+    }
+    80% {
+        transform: translateY(3px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}

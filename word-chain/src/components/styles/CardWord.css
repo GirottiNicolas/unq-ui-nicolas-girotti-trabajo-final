@@ -1,0 +1,60 @@
+
+
+.card-word {
+    width: 200px;
+    min-height: 100px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+
+    padding: 16px;
+    box-sizing: border-box;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+
+    animation: cardEnter 0.5s ease-out;
+}
+
+.card-word p {
+    margin: 0;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333333;
+    text-transform: capitalize;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.card-word-compact {
+    width: 100%;
+    min-height: 24px;
+    padding: 3px 6px;
+    border-radius: 6px;
+    animation: none;
+}
+
+.card-word-compact p {
+    font-size: clamp(0.55rem, 1.5vh, 0.85rem);
+}
+
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
